@@ -1,69 +1,21 @@
 # ZFT Fate
+**14.0.0-dev.2** | Foundry V14 development candidate; local validation only.
 
-ZFT Fate is a proposed GM-controlled reward distribution module for Foundry VTT V13 Build 351 and D&D5e. It determines Fate Coin and Fate Die awards through configurable random profiles, optionally incorporating qualified critical/fumble statistics. This repository is currently in the **planning** stage; no executable module has been implemented or verified.
+Fix: resource icon mouse events isolated from native player-row actions. Approved dev.1 icon styling unchanged.
 
-## Purpose
+Native user-account resource manager, intended to replace Shared Dice. No required modules or game system; planned reward engine/integrations are not implemented here. Target lab: Foundry 14.371 / D&D5e 6.1.2. No V13 support claim.
 
-Replace ad-hoc Fate awards with transparent, configurable distribution while preserving the GM's ability to grant rewards manually. Awards are attached to **Foundry player users**, not scene tokens, so characters can be absent from the current scene or represented by a group token.
+## Install and first launch
+Use independent V14 test world and one active full GM browser session. Back up V14 world. Extract the complete manual ZIP into Data/modules; ensure Data/modules/zft-fate/module.json. Restart Foundry to discover package. Disable Shared Dice in the test world before enabling ZFT Fate. Do not uninstall or modify Shared Dice or V13.
+Open Configure Settings > Module Settings > ZFT Fate > Open Fate Manager. Resource Types shows editable default settings. Defaults are fresh and zero balances; no import, no user ID copy. Both custom paths reference existing zantors-image-assets. If unavailable the native d20 placeholder displays; select an alternative through Browse images or type a path. The asset module need not be enabled if files are served; artwork is not included or overwritten.
 
-## Architecture
+| Resource | Cap | Gift | Default icon |
+|---|---:|---|---|
+| Fate Coins | 10 | Yes | modules/zantors-image-assets/images/icons/shared_dice/fatecoin_icon.webp |
+| Fate Dice | 2 | No | modules/zantors-image-assets/images/icons/shared_dice/fate_die.webp |
 
-| Component | Responsibility | Required? |
-| --- | --- | --- |
-| `zft-fate` | Profiles, randomization, distribution UI, bonus calculation, award audit | Core |
-| [Shared Dice](https://github.com/Belodri/shareddice) | Stores and displays expendable Fate Coin/Die balances, spending and gifting | Required for initial award backend |
-| [ZFT Critical Fumbles](https://github.com/LuvacZantor/zft-critical-fumbles) | Read-only source of qualified critical and fumble totals | Optional for statistics bonuses |
-| [ZFT Tools](https://github.com/LuvacZantor/zft-tools) | Optional GM canvas-toolbar launch action | Optional |
-
-**Module boundaries:** ZFT Fate does not clone Shared Dice, write critical/fumble counters, or move gameplay logic into ZFT Tools. It should run via its own GM interface when ZFT Tools is disabled.
-
-## Proposed first experience
-
-1. GM opens **Fate Distribution** (from the ZFT Tools button when available, otherwise from ZFT Fate's own entry point).
-2. GM selects a distribution profile and eligible player accounts; no scene tokens are required.
-3. Module resolves current Shared Dice resource balances and optionally shows critical/fumble deltas since the saved distribution baseline.
-4. GM rolls/preview-calculates each player's rewards and any configured bonuses.
-5. GM confirms **Apply Awards** once; the module adjusts Shared Dice balances and saves the actual applied result plus a distribution audit entry.
-6. GM can review the award history and manually correct amounts using supported APIs.
-
-A distribution should be **GM-triggered**, not automatically applied on every critical/fumble event. Fate remains the authoritative award policy.
-
-## Draft sample profiles (not approved game rules)
-
-All examples use one independent **1d6 per participating player**. Actual profiles and bonus thresholds are still design choices.
-
-| Roll | Fate's Whim | Merciful Fate | Harsh Fate |
-| --- | --- | --- | --- |
-| 1 | None | None | None |
-| 2 | None | +1 Coin | None |
-| 3 | +1 Coin | +1 Coin | None |
-| 4 | +1 Coin | +1 Coin | None |
-| 5 | +1 Die | +1 Die | +1 Coin |
-| 6 | +1 Coin and +1 Die | +1 Coin and +1 Die | +1 Die |
-
-The design should support configurable weighted outcomes, active profile selection, award limits, and future profiles without code changes.
-
-## Draft bonus ideas (disabled until explicitly defined)
-
-- 2+ **qualified** fumbles since previous distribution: possible +1 Fate Coin.
-- 2+ **qualified** criticals since previous distribution: possible +1 Fate Die.
-- GM recognition: manual award/override.
-
-These are **examples**, not finalized mechanics. Critical Fumbles currently counts qualified natural 20s on **attacks** and eligible natural 1s on configured roll types. It does **not** count every natural 20 as a critical. Counters are per Foundry user and cumulative; `zft-fate` must establish distribution baselines to calculate intervals. Detect counter resets and manual corrections; never mistake a reset for negative activity. Because players roll different quantities of d20s, cumulative counts alone are not necessarily fair reward probabilities.
-
-## Existing APIs to use
-
-- Critical/Fumble read: `game.zftCriticalFumbles.getUserStats(userId)` returns `{ criticals, fumbles }`.
-- Shared Dice: `game.modules.get('shareddice').api.getUserDice(userId, diceId)` and `.add(userId, diceId, { amount, chatMessage })`; configure resource **IDs**, not only display names.
-- ZFT Tools V13 `develop` implementation: contribute a button through `Hooks.on('zft-tools.collectTools', tools => ...)` **or** `game.modules.get('zft-tools').api.registerTool(moduleId, tool)`, not both.
-
-Handle missing or disabled modules safely; report inability to apply awards rather than manufacturing balances. Respect Shared Dice resource limits and only record **successfully applied amounts**.
-
-## Status and scope
-
-- **Primary target:** Foundry VTT V13 Build 351; D&D5e. V14 is explicitly deferred and not claimed supported.
-- **Development:** Planning only. Validate APIs and Foundry-specific lifecycle in V13 before implementation.
-- **Release:** No test build, stable tag or GitHub Release is claimed here.
-- **Workflow:** `main` is stable; use `develop` for code and test builds. GitHub writes, branches, commits, tags and releases require explicit operation-scoped authorization. See the canonical [ZFT development workflow](https://github.com/LuvacZantor/zft-tools/blob/main/DEVELOPMENT.md).
-
-See [docs/PLAN.md](docs/PLAN.md) for requirements, design decisions, stages, and test cases.
+Click own HUD icon to request spending; click another user's gift-enabled icon to request gifting. Ctrl/Cmd click adds, Ctrl/Cmd right click removes where role permits; +/- keyboard opens edit quantity. Right-click ordinary usable icon opens quantity dialog. GM manager updates offline accounts. Resource type disable hides it but preserves balances; reduce cap only after resolving over-limit holdings. Additional resource types can be created; deletion intentionally deferred.
+**Temporary dev.1 limitation:** all non-GM actions require explicit active GM approval in Requests; one pending request per user. No automatic privileged transport is shipped. Stale requests must be dismissed/resubmitted; GM transaction queue is local to one browser only. World setting permission enforcement and user-flag ownership require live qualification; never use in production until verified. Same-GM multi-tab/failover races not supported by dev.1. Manager history shows latest 100; full receipts retained, hard stop at 5,000 rather than silently pruning. Chat grouping is in-memory, failed or lost chat never retries ledger changes; durable notification recovery not implemented. History is stored in a potentially player-readable world setting: do not store private information. Role edits validate at transaction layer. Player API can submit requests but not directly commit through module.
+Settings are persisted in zft-fate.economy; per-user request flag zft-fate.request holds requests only. Client confirmation, overflow and log preferences are independent; message delay world scope. No legacy flags/settings read/written. No roll/reroll automation.
+Public API: game.modules.get("zft-fate").api.getTypes(), getBalance(userId,typeId), request(action,targetId,typeId,amount), openManager(), inspect(). No legacy namespace aliases. Read-only inspect includes core/system/version, resource IDs, revision, receipt count. 
+See docs/DEVELOPMENT_HANDOFF.md, docs/PLAN.md and docs/V14-TESTING.md. Original plan and README retained at Git base and docs/history. Shared Dice by Belodri, MIT reference; exact original archive retained in source checkpoint only; LICENSE-SharedDice included. No artwork redistribution.

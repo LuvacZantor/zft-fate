@@ -1,0 +1,23 @@
+.zft-fate-hud{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-inline-start:auto;max-width:100%;min-width:0}
+.zft-fate-hud .zft-fate-token{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:27px;padding:0;border:1px solid #55435d;border-radius:5px;background:#26202f;color:#f1e8f7;line-height:1;cursor:pointer}
+.zft-fate-hud .zft-fate-token[aria-disabled="true"]{opacity:.75;cursor:default}
+.zft-fate-hud .zft-fate-token:hover,.zft-fate-hud .zft-fate-token:focus-visible{border-color:#28e887;outline:1px solid #28e887}
+.zft-fate-image{width:26px;height:26px;object-fit:contain;border:0}
+.zft-fate-hud .zft-fate-count{position:absolute;right:0;bottom:0;border-radius:3px;padding:1px 3px;background:#171421;color:#f1e8f7;font-size:11px;font-weight:bold;font-variant-numeric:tabular-nums}
+.zft-fate-hud .zft-fate-more{width:auto;height:25px;line-height:1;padding:0 4px}
+.zft-fate-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:4px}
+.zft-fate-manager .window-content{background:linear-gradient(140deg,#171421,#23192c);color:#e9e2ee;padding:12px;overflow:auto}
+.zft-fate-content{display:flex;flex-direction:column;gap:8px}
+.zft-fate-content .zft-fate-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.zft-fate-content .zft-fate-tabs button{flex:1}
+.zft-fate-content button{background:#2e2539;color:#e9e2ee;border:1px solid #55435d;border-radius:5px;min-height:28px;height:auto;width:auto;padding:4px 8px}
+.zft-fate-content .selected,.zft-fate-content .zft-fate-primary{background:#19563d;border-color:#28e887}
+.zft-fate-content button:focus-visible,.zft-fate-content input:focus-visible,.zft-fate-content select:focus-visible{outline:2px solid #28e887}
+.zft-fate-content .zft-fate-panel{background:#26202f;border:1px solid #55435d;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.zft-fate-content .zft-fate-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.zft-fate-content .zft-fate-flex{flex:1;min-width:100px}
+.zft-fate-content .zft-fate-field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zft-fate-content .zft-fate-field>span{flex:1;min-width:130px}
+.zft-fate-content input:not([type="checkbox"]),.zft-fate-content select{flex:2;min-width:140px;color:#e9e2ee;background:#2e2539;border:1px solid #55435d}
+.zft-fate-content h3{color:#f1e8f7;font-size:1rem;margin:0}
+.zft-fate-content p{margin:0;overflow-wrap:anywhere}
